@@ -603,8 +603,8 @@ function updateReadouts() {
 }
 
 function updateSpeed() {
-  speed = Number($("speed").value); // 0.5x to 5x
-  $("speedOut").textContent = `${speed.toFixed(1)}×`;
+  speed = Number($("speed").value); // 0.25x to 5x
+  $("speedOut").textContent = `${speed.toFixed(2).replace(/0$/, "")}×`; // 1.0, 0.25
 }
 
 function updateUI() {
