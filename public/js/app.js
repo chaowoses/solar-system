@@ -320,7 +320,7 @@ function drawVelocity(px, py, tx, ty) {
   ctx.fill();
 
   // the launch speed, beside the handle
-  const label = "v = " + Math.hypot(sys.home.vx, sys.home.vy).toFixed(1);
+  const label = "v = " + Math.hypot(sys.home.vx, sys.home.vy).toFixed(1) + " m/s";
   ctx.font = `600 12px ${MONO}`;
   ctx.textAlign = ux > 0.35 ? "left" : ux < -0.35 ? "right" : "center";
   ctx.lineWidth = 3;
@@ -505,7 +505,7 @@ function drawTape() {
     ctx.fillStyle = TAPE_COLOR;
     ctx.fill();
   }
-  const label = Math.hypot(tape.b.x - tape.a.x, tape.b.y - tape.a.y).toFixed(1);
+  const label = Math.hypot(tape.b.x - tape.a.x, tape.b.y - tape.a.y).toFixed(1) + " m";
   ctx.font = `600 12px ${MONO}`;
   const tw = ctx.measureText(label).width;
   const mx = (x1 + x2) / 2;
@@ -524,7 +524,7 @@ function drawScale() {
   const f = raw / pow;
   const nice = (f < 1.5 ? 1 : f < 3.5 ? 2 : f < 7.5 ? 5 : 10) * pow;
   $("scaleBar").style.width = `${nice * view.scale}px`;
-  $("scaleLabel").textContent = `${nice >= 1 ? nice : nice.toFixed(2)} units`;
+  $("scaleLabel").textContent = `${nice >= 1 ? nice : nice.toFixed(2)} m`;
 }
 
 /* ------------------------------------------------------------------ */

@@ -1,5 +1,5 @@
 // Each browser gets a random letter A-Z; each letter is a fixed gravitational
-// constant (unitless, on the scale of the 10000 used in the other lab
+// constant (SI units: m, kg, s; on the scale of the 10000 used in the other lab
 // simulation). The instructor keeps the key; students only ever see the letter.
 
 export const G_KEY = {
