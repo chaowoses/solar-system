@@ -1,27 +1,6 @@
 # Orbit Lab
 
-Unitless orbit simulation for the "find G by linearizing T(R)" lab. One star (M = 500), one planet (m = 0.001), real Newtonian gravity. The whole page is the space field; every control is inside it. Static site on Firebase Hosting, no server.
-
-## The lab flow
-
-1. Drag the planet to a spot. Drag the blue velocity handle (or out from the planet) to give it a velocity. The arrow is measured against circular-orbit speed: about 90 px sideways is a circle, shorter is an ellipse that dips closer to the star, longer is a bigger ellipse. It can't be pulled past 1.2x circular speed, so a release always makes an orbit and never flies off forever. With **no** velocity it falls straight into the star and crashes.
-2. Press **Play** (or Space). The **timer** (3 decimals) counts simulated seconds; the **Simulation Speed** slider (0.25x to 5x) slows it down or speeds it up. At 1.0x the timer is the wall clock, and at any other speed it still reads true simulated seconds, so a period measured at any speed is the same number.
-3. Pause when the planet has completed a lap and read T off the timer.
-4. The path it traced stays on screen while paused; **Reset** (or moving the planet) clears it. The **Tape measure** button shows a separate tool with a handle at each end; drag the handles (or the line, to move the whole thing) to measure the major axis. It doesn't snap to anything; zoom for precision. r = half of the major axis. If the planet crashes into the star, an explosion marks the collision point until Reset.
-5. **Reset** (or move the planet) and repeat at other sizes. Plot T² vs r³; the slope is `4π² / (500 G)`.
-6. Students report their **Set** letter (shown in the top-right corner); the instructor looks up the actual G in the key below to compare it to their graph's slope.
-
-The **Timer** panel can be dragged by its header, resized from its bottom-right corner, and put back in its corner with the reset button that appears (or by double-clicking the header).
-
-## 3D view
-
-The **3D view** button swaps the flat field for a three.js scene and the whole lab works in it: drag the planet along the orbital plane, drag out the velocity arrow, use the tape measure, Play / Reset / speed, zoom buttons. It opens as a bird's-eye view straight down on the orbit (same orientation as 2D); drag empty space to tilt and orbit the camera, right-drag (or shift-drag) to pan it, scroll to zoom toward the cursor, and the reset-view button returns to the bird's-eye. The camera only moves when you move it.
-
-The scene: a boiling sun with a soft corona, a turquoise-and-green planet with clouds and a glowing atmosphere (lit from the sun's real position), drifting dust in a nebula sky, bloom and a light film grade. Bodies are drawn bigger than their physical size so they stay visible. If the planet hits the sun it is destroyed on the surface: a flash, an expanding shockwave, a spray of debris and a short camera jolt. three.js is vendored in `public/js/vendor/three/`, so it works offline.
-
-## Launch velocity
-
-The arrow scales with the zoom in both views (it is a fixed length in the simulation's own units, 90 px at the default zoom for a circular orbit). While you are placing the planet, the launch speed is printed on it (`v = 344.3`, or `v = 0.0` under the planet before any arrow is pulled), in both views. Note that for a circular orbit `v = sqrt(G M / r)`, so students can back out G from a circular launch if they measure r with the tape.
+Orbit simulation for the "find G by linearizing T(R)" lab. One star (M = 500 kg), one planet (m = 0.001 kg), real Newtonian gravity. The whole page is the space field; every control is inside it. Static site on Firebase Hosting, no server.
 
 ## Setup: put it on Firebase (plain-English guide)
 
@@ -53,14 +32,26 @@ npm run deploy
 
 When it finishes it prints a **Hosting URL** ending in `.web.app`. That's the link to share.
 
-### If FCPS blocks it
-
-- Try the other address Firebase gives you: both `your-project.web.app` and `your-project.firebaseapp.com` work, and a filter may block only one.
-- A brand-new project name sometimes gets filtered by category. Pick a plain, school-sounding name (e.g. `physics-orbit-lab`), not something with "game" or "unblocked" in it.
-- Don't use a VPN or proxy on the school network; that usually breaks the rules and gets flagged. If nothing works, ask your teacher or the IT help desk to allow the link, or open it on a home or phone connection.
-- The site is static and works offline once loaded, so you can also run `npm run dev` and open http://localhost:5000 on your own computer.
-
 The free Spark plan is enough.
+
+## The lab flow
+
+1. Drag the planet to a spot. Drag the blue velocity handle (or out from the planet) to give it a velocity. The arrow is measured against circular-orbit speed: about 90 px sideways is a circle, shorter is an ellipse that dips closer to the star, longer is a bigger ellipse. It can't be pulled past 1.2x circular speed, so a release always makes an orbit and never flies off forever. With **no** velocity it falls straight into the star and crashes.
+2. Press **Play** (or Space). The **timer** (3 decimals) counts simulated seconds (s); the **Simulation Speed** slider (0.25x to 5x) slows it down or speeds it up. At 1.0x the timer is the wall clock, and at any other speed it still reads true simulated seconds, so a period measured at any speed is the same number.
+3. Pause when the planet has completed a lap and read T off the timer.
+4. The path it traced stays on screen while paused; **Reset** (or moving the planet) clears it. The **Tape measure** button shows a separate tool with a handle at each end; drag the handles (or the line, to move the whole thing) to measure the major axis. It doesn't snap to anything; zoom for precision. r = half of the major axis. If the planet crashes into the star, an explosion marks the collision point until Reset.
+5. **Reset** (or move the planet) and repeat at other sizes. Plot T² vs r³; the slope is `4π² / (500 G)`.
+6. Students report their **Set** letter (shown in the top-right corner); the instructor looks up the actual G in the key below to compare it to their graph's slope.
+
+The **Timer** panel can be dragged by its header, resized from its bottom-right corner, and put back in its corner with the reset button that appears (or by double-clicking the header).
+
+## Launch velocity
+
+The arrow scales with the zoom (it is a fixed length in the simulation, 90 px at the default zoom for a circular orbit). While you are placing the planet, the launch speed is printed on it (`v = 344.3 m/s`, or `v = 0.0 m/s` under the planet before any arrow is pulled). Note that for a circular orbit `v = sqrt(G M / r)`, so students can back out G from a circular launch if they measure r with the tape.
+
+## Units
+
+Everything uses SI units: distance and position in **meters (m)**, mass in **kilograms (kg)**, time in **seconds (s)**, speed in **m/s**. The star is M = 500 kg and the planet is m = 0.001 kg. The scale bar and tape measure read in m, the launch speed `v` reads in m/s, and the timer reads in s. G is given in the instructor key below, in the same units, so `T² = 4π² r³ / (G M)` works out with no conversions.
 
 ## Instructor key
 
