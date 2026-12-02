@@ -98,11 +98,4 @@ npm run deploy
 
 When it finishes it prints a **Hosting URL** ending in `.web.app`. That's the link to share.
 
-### If FCPS blocks it
-
-- Try the other address Firebase gives you: both `your-project.web.app` and `your-project.firebaseapp.com` work, and a filter may block only one.
-- A brand-new project name sometimes gets filtered by category. Pick a plain, school-sounding name (e.g. `physics-orbit-lab`), not something with "game" or "unblocked" in it.
-- Don't use a VPN or proxy on the school network; that usually breaks the rules and gets flagged. If nothing works, ask your teacher or the IT help desk to allow the link, or open it on a home or phone connection.
-- The site is static and works offline once loaded, so you can also run `npm run dev` and open http://localhost:5000 on your own computer.
-
 The free Spark plan is enough.
