@@ -7,7 +7,7 @@ Unitless orbit simulation for the "find G by linearizing T(R)" lab. One star (M 
 1. Drag the planet to a spot. Drag the blue velocity handle (or out from the planet) to give it a velocity. The arrow is measured against circular-orbit speed: about 90 px sideways is a circle, shorter is an ellipse that dips closer to the star, longer is a bigger ellipse. It can't be pulled past 1.2x circular speed, so a release always makes an orbit and never flies off forever. With **no** velocity it falls straight into the star and crashes.
 2. Press **Play** (or Space). The **timer** (3 decimals) counts simulated seconds; the **Simulation Speed** slider (0.25x to 5x) slows it down or speeds it up. At 1.0x the timer is the wall clock, and at any other speed it still reads true simulated seconds, so a period measured at any speed is the same number.
 3. Pause when the planet has completed a lap and read T off the timer.
-4. The path it traced stays on screen while paused; **Reset** (or moving the planet) clears it. The **Tape measure** button shows a separate tool with a handle at each end; drag the handles (or the line, to move the whole thing) to measure the major axis. It doesn't snap to anything; zoom for precision. r = half of the major axis. If the planet crashes into the star, a big picture (`public/img/crash.png`) flashes faintly behind the sim for a tenth of a second, and an explosion marks the collision point until Reset.
+4. The path it traced stays on screen while paused; **Reset** (or moving the planet) clears it. The **Tape measure** button shows a separate tool with a handle at each end; drag the handles (or the line, to move the whole thing) to measure the major axis. It doesn't snap to anything; zoom for precision. r = half of the major axis. If the planet crashes into the star, an explosion marks the collision point until Reset.
 5. **Reset** (or move the planet) and repeat at other sizes. Plot T² vs r³; the slope is `4π² / (500 G)`.
 6. Students report their **Set** letter (shown in the top-right corner); the instructor looks up the actual G in the key below to compare it to their graph's slope.
 
@@ -78,12 +78,31 @@ npm run dev     # http://localhost:5000
 
 Open a private window to act as a second student with a different letter.
 
-## Deploy
+## Deploy (plain-English guide)
+
+Firebase gives you a free web address (like `your-project.web.app`). Google's own domains are usually **not** blocked by school filters the way game sites are, but FCPS filters can change, so check the link on a school device before relying on it. Only use it in ways your school's rules allow.
+
+### One-time setup
+
+1. Install **Node.js** (the "LTS" download) from nodejs.org. Accept all defaults.
+2. Go to console.firebase.google.com, sign in with a **personal** Google account (school accounts often have Firebase turned off), click **Add project**, give it a name, and finish the wizard. Analytics can be off.
+3. Open a terminal in this project folder (in VS Code: Terminal > New Terminal).
+4. Log in: `npx firebase-tools login` (a browser window opens; approve it).
+5. Link the folder to your project: `npx firebase-tools use --add`, pick your project, and give it any nickname (e.g. `default`).
+
+### Publish (and re-publish after any change)
 
 ```bash
-npx firebase-tools login
-npx firebase-tools use --add   # pick (or create) a Firebase project
-npm run deploy                 # publishes public/
+npm run deploy
 ```
 
-Free Spark plan is enough.
+When it finishes it prints a **Hosting URL** ending in `.web.app`. That's the link to share.
+
+### If FCPS blocks it
+
+- Try the other address Firebase gives you: both `your-project.web.app` and `your-project.firebaseapp.com` work, and a filter may block only one.
+- A brand-new project name sometimes gets filtered by category. Pick a plain, school-sounding name (e.g. `physics-orbit-lab`), not something with "game" or "unblocked" in it.
+- Don't use a VPN or proxy on the school network; that usually breaks the rules and gets flagged. If nothing works, ask your teacher or the IT help desk to allow the link, or open it on a home or phone connection.
+- The site is static and works offline once loaded, so you can also run `npm run dev` and open http://localhost:5000 on your own computer.
+
+The free Spark plan is enough.
