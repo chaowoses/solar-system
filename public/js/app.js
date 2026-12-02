@@ -26,14 +26,6 @@ const view = { cx: 0, cy: 0, scale: 1, fit: 1, moved: false };
 const tape = { on: false, a: null, b: null };
 let tapeGrab = null;
 
-// Shown big behind everything, rising from the bottom edge, when the planet crashes.
-const crashImg = new Image();
-crashImg.src = "img/crash.png";
-crashImg.onload = () => (dirty = true);
-let crashAt = null;
-const SHOW_MS = 100; // total time on screen
-const FADE_OUT_MS = 40;
-const CRASH_ALPHA = 0.07; // how see-through it is (lower = fainter)
 
 const canvas = $("view");
 let ctx = canvas.getContext("2d"); // swapped to the overlay's context while drawing the 3D overlay
@@ -340,7 +332,6 @@ function draw() {
     ctx.fillStyle = "#0b0e16";
     ctx.fillRect(0, 0, W, H);
   }
-  drawCrash(); // right after the backdrop, so it sits behind absolutely everything else
   drawStars();
   if (!sys) return;
 
@@ -467,24 +458,6 @@ function drawExplosion(x, y) {
   ctx.fill();
 }
 
-function drawCrash() {
-  if (!crashAt || !crashImg.complete || !crashImg.naturalWidth) return;
-  // A brief, faint flash: it simply appears (no animation in), holds, then
-  // fades out quickly.
-  const t = performance.now() - crashAt;
-  if (t >= SHOW_MS) return;
-  const fadeOut = Math.min(1, (SHOW_MS - t) / FADE_OUT_MS);
-  const ratio = crashImg.naturalWidth / crashImg.naturalHeight;
-  const h = Math.min(H * 0.92, (W * 0.8) / ratio);
-  const w = h * ratio;
-  ctx.save();
-  ctx.globalAlpha = CRASH_ALPHA * fadeOut;
-  ctx.imageSmoothingEnabled = true;
-  ctx.imageSmoothingQuality = "high";
-  ctx.drawImage(crashImg, (W - w) / 2, H - h, w, h);
-  ctx.restore();
-}
-
 function drawTape() {
   const [x1, y1] = toScreen(tape.a.x, tape.a.y);
   const [x2, y2] = toScreen(tape.b.x, tape.b.y);
@@ -581,10 +554,6 @@ function frame(now) {
       }
       dirty = true;
     }
-    if (sys.crashed) {
-      if (!crashAt) crashAt = performance.now();
-      if (performance.now() - crashAt < SHOW_MS + 50) dirty = true; // keep animating until it has faded
-    } else crashAt = null;
     if (dirty) {
       updateReadouts();
       draw();
