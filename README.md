@@ -23,6 +23,45 @@ The scene: a boiling sun with a soft corona, a turquoise-and-green planet with c
 
 The arrow scales with the zoom in both views (it is a fixed length in the simulation's own units, 90 px at the default zoom for a circular orbit). While you are placing the planet, the launch speed is printed on it (`v = 344.3`, or `v = 0.0` under the planet before any arrow is pulled), in both views. Note that for a circular orbit `v = sqrt(G M / r)`, so students can back out G from a circular launch if they measure r with the tape.
 
+## Setup: put it on Firebase (plain-English guide)
+
+Firebase gives you a free web address (like `your-project.web.app`). Google's own domains are usually **not** blocked by school filters the way game sites are, but FCPS filters can change, so check the link on a school device before relying on it. Only use it in ways your school's rules allow.
+
+### One-time setup
+
+1. **Get the code onto your computer.** Either:
+   - on the GitHub page for this project, click the green **Code** button, then **Download ZIP**, and unzip it somewhere you can find it (like your Documents folder), **or**
+   - if you have Git, run `git clone <this repo's URL>`.
+
+   You should end up with a folder that contains `package.json`, `firebase.json` and a `public` folder.
+2. **Install Node.js** (the "LTS" download) from nodejs.org. Accept all defaults.
+3. **Open a terminal inside that folder.** You don't need VS Code, any of these works:
+   - **Windows:** open the folder in File Explorer, click the address bar, type `cmd`, press Enter.
+   - **Mac:** right-click the folder in Finder and choose **New Terminal at Folder** (or open Terminal, type `cd `, drag the folder into the window, press Enter).
+   - **Any editor:** use its built-in terminal (in VS Code: Terminal > New Terminal).
+
+   Every command below must be run from this folder, or it won't work.
+4. **Make a Firebase project.** Go to console.firebase.google.com, sign in with a **personal** Google account (school accounts often have Firebase turned off), click **Add project**, give it a name, and finish the wizard. Analytics can be off.
+5. **Log in** from the terminal: `npx firebase-tools login` (a browser window opens; approve it).
+6. **Link the folder to your project:** `npx firebase-tools use --add`, pick your project, and give it any nickname (e.g. `default`).
+
+### Publish (and re-publish after any change)
+
+```bash
+npm run deploy
+```
+
+When it finishes it prints a **Hosting URL** ending in `.web.app`. That's the link to share.
+
+### If FCPS blocks it
+
+- Try the other address Firebase gives you: both `your-project.web.app` and `your-project.firebaseapp.com` work, and a filter may block only one.
+- A brand-new project name sometimes gets filtered by category. Pick a plain, school-sounding name (e.g. `physics-orbit-lab`), not something with "game" or "unblocked" in it.
+- Don't use a VPN or proxy on the school network; that usually breaks the rules and gets flagged. If nothing works, ask your teacher or the IT help desk to allow the link, or open it on a home or phone connection.
+- The site is static and works offline once loaded, so you can also run `npm run dev` and open http://localhost:5000 on your own computer.
+
+The free Spark plan is enough.
+
 ## Instructor key
 
 | Set | G |
@@ -77,25 +116,3 @@ npm run dev     # http://localhost:5000
 ```
 
 Open a private window to act as a second student with a different letter.
-
-## Deploy (plain-English guide)
-
-Firebase gives you a free web address (like `your-project.web.app`). Google's own domains are usually **not** blocked by school filters the way game sites are, but FCPS filters can change, so check the link on a school device before relying on it. Only use it in ways your school's rules allow.
-
-### One-time setup
-
-1. Install **Node.js** (the "LTS" download) from nodejs.org. Accept all defaults.
-2. Go to console.firebase.google.com, sign in with a **personal** Google account (school accounts often have Firebase turned off), click **Add project**, give it a name, and finish the wizard. Analytics can be off.
-3. Open a terminal in this project folder (in VS Code: Terminal > New Terminal).
-4. Log in: `npx firebase-tools login` (a browser window opens; approve it).
-5. Link the folder to your project: `npx firebase-tools use --add`, pick your project, and give it any nickname (e.g. `default`).
-
-### Publish (and re-publish after any change)
-
-```bash
-npm run deploy
-```
-
-When it finishes it prints a **Hosting URL** ending in `.web.app`. That's the link to share.
-
-The free Spark plan is enough.
